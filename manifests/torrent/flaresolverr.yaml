@@ -28,6 +28,17 @@ spec:
       labels:
         app: flaresolverr
     spec:
+      # Prefer 'gray' otherwise fall back to 'pi5'
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - gray
       containers:
       - name: flaresolverr
         image: flaresolverr/flaresolverr:latest

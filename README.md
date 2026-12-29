@@ -1,6 +1,6 @@
 # Kubernetes Cluster Architecture
 
-Built a single-node **K3s** cluster on **Raspberry Pi 5** (`pi5`) running 15+ services across isolated namespaces, managing stateful databases (PostgreSQL, Redis), resource limits, and Prometheus/Grafana monitoring.
+Built a two-node **K3s** cluster (`pi5` control plane + `gray` worker) running 15+ services across isolated namespaces, managing stateful databases (PostgreSQL, Redis), resource limits, and Prometheus/Grafana monitoring.
 
 ---
 
@@ -263,8 +263,18 @@ graph TD
 1. **Cloudflare Zero Trust**: Public requests to `*.marcodifrancesco.com` terminate on Cloudflare Edge and route through the in-cluster `cloudflared` tunnel deployment (`kube-system`) directly to the Traefik service (`http://traefik.kube-system.svc.cluster.local:80`).
 2. **Traefik Ingress Controller**: Evaluates Kubernetes `Ingress` resources and routes traffic internally across namespace services.
 
+### Nodes & Scheduling
+
+| Node | Role | Arch | IP | Specs |
+|---|---|---|---|---|
+| **`pi5`** | Control plane | `arm64` | `192.168.1.101` | 4 cores, 8 GiB RAM, 64 GB SD + `/mnt/nvme` |
+| **`gray`** | Worker | `amd64` | `192.168.1.102` | i7-6600U (4 threads), 32 GiB RAM, 1 TB SSD |
+
+- **Pinned to `pi5`**: workloads using local storage and `cloudflared`.
+- **Prefer `gray`, fall back to `pi5`**: stateless workloads (`searxng`, `redis`, `flaresolverr`, `pod-restarter`). Restart them to move back once `gray` returns.
+
 ### Persistent Storage
-- Persistent volumes are backed by NVMe storage mounted on `/mnt/nvme`.
+- Persistent volumes are backed by NVMe storage mounted on `/mnt/nvme` on `pi5`.
 - Application configuration and runtime state reside in `/mnt/nvme/k8s/data/<namespace>/`.
 
 ### Resource Limits

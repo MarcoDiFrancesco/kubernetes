@@ -31,6 +31,8 @@ spec:
       labels:
         app: postgres
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       containers:
       - name: postgres
         image: postgres:16

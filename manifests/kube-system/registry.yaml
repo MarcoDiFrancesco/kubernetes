@@ -35,6 +35,8 @@ spec:
       labels:
         app: registry
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       containers:
       - name: registry
         image: registry:2

@@ -33,6 +33,8 @@ spec:
       labels:
         app: open-webui
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       containers:
       - name: open-webui
         image: ghcr.io/open-webui/open-webui:0.14.3

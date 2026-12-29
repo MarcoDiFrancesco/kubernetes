@@ -40,6 +40,8 @@ spec:
       labels:
         app: headlamp
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       serviceAccountName: headlamp-admin
       containers:
       - name: headlamp

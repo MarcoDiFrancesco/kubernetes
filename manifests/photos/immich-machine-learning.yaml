@@ -28,6 +28,8 @@ spec:
       labels:
         app: immich-machine-learning
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       containers:
       - name: immich-machine-learning
         image: ghcr.io/immich-app/immich-machine-learning:release

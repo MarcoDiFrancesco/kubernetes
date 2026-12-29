@@ -19,6 +19,8 @@ spec:
       labels:
         app: api
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       containers:
       - name: api
         image: localhost:30500/api:latest

@@ -28,6 +28,8 @@ spec:
       labels:
         app: telegraf
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       hostname: pi5 # Prevent hostname change across restarts (e.g. host="02838522a8b9")
       containers:
       - name: telegraf

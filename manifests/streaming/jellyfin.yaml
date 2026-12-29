@@ -29,6 +29,8 @@ spec:
       labels:
         app: jellyfin
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       containers:
       - name: jellyfin
         image: jellyfin/jellyfin:12.4

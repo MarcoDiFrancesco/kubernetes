@@ -19,6 +19,8 @@ spec:
       labels:
         app: prometheus
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       containers:
       - name: prometheus
         image: prom/prometheus:latest

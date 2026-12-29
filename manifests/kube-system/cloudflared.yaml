@@ -21,6 +21,8 @@ spec:
       labels:
         app.kubernetes.io/name: cloudflared
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       priorityClassName: system-cluster-critical
       containers:
       - name: cloudflared

@@ -25,6 +25,8 @@ spec:
       labels:
         app: radarr
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: pi5
       containers:
       - name: radarr
         image: ghcr.io/linuxserver/radarr
