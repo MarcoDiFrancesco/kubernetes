@@ -7,13 +7,13 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: litellm-config
+  name: litellm-env
   namespace: litellm
 data:
   STORE_MODEL_IN_DB: "True"
   LITELLM_MODE: "PRODUCTION"
   LITELLM_LOG: "ERROR"
-  GOOGLE_APPLICATION_CREDENTIALS: "/app/ai-agent-498007-ec813fcd1530.json"
+  GOOGLE_APPLICATION_CREDENTIALS: "/secrets/ai-agent-498007-ec813fcd1530.json"
 ---
 # DEPLOYMENT
 apiVersion: apps/v1
@@ -31,13 +31,22 @@ spec:
       labels:
         app: litellm
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: pi5
+      # Prefer 'gray' otherwise fall back to 'pi5'
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - gray
       containers:
       - name: litellm
         image: ghcr.io/berriai/litellm:v1.114.1
         args:
-        - "--config=/app/config.yaml"
+        - "--config=/config/config.yaml"
         ports:
         - name: http
           containerPort: 4000 # Map the container port to the host
@@ -61,24 +70,23 @@ spec:
           failureThreshold: 3 # Total of 30s before marking unready
         envFrom:
         - configMapRef:
-            name: litellm-config
+            name: litellm-env
         - secretRef:
             name: litellm-secret
         volumeMounts:
-        - name: config # LiteLLM config
-          mountPath: /app/config.yaml
-        - name: gcp-key # GCP key
-          mountPath: /app/ai-agent-498007-ec813fcd1530.json
+        - name: litellm-config
+          mountPath: /config
+          readOnly: true
+        - name: litellm-gcp-key
+          mountPath: /secrets
           readOnly: true
       volumes:
-      - name: config
-        hostPath:
-          path: /mnt/nvme/k8s/data/litellm/litellm/config.yaml
-          type: File
-      - name: gcp-key
-        hostPath:
-          path: /mnt/nvme/k8s/data/litellm/litellm/ai-agent-498007-ec813fcd1530.json
-          type: File
+      - name: litellm-config
+        configMap:
+          name: litellm-config
+      - name: litellm-gcp-key
+        secret:
+          secretName: litellm-gcp-key
 ---
 # SERVICE
 apiVersion: v1

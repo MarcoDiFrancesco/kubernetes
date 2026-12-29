@@ -271,7 +271,7 @@ graph TD
 | **`gray`** | Worker | `amd64` | `192.168.1.102` | i7-6600U (4 threads), 32 GiB RAM, 1 TB SSD |
 
 - **Pinned to `pi5`**: workloads using local storage and `cloudflared`.
-- **Prefer `gray`, fall back to `pi5`**: stateless workloads (`searxng`, `redis`, `flaresolverr`, `pod-restarter`). Restart them to move back once `gray` returns.
+- **Prefer `gray`, fall back to `pi5`**: stateless workloads (e.g. `litellm`, `flaresolverr`).
 
 ### Persistent Storage
 - Persistent volumes are backed by NVMe storage mounted on `/mnt/nvme` on `pi5`.

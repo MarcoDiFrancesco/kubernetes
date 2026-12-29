@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: litellm-config
+  namespace: litellm
+data:
+  config.yaml: |
+    model_list:
+
+      # Vertex - gemini-transcribe-1 is only available in us/eu multi-regions, not global
+      - model_name: "vertex_ai/gemini-transcribe-1"
+        litellm_params:
+          model: "vertex_ai/gemini-transcribe-1"
+          vertex_project: "ai-agent-498007"
+          vertex_location: "eu"
+
+      # Vertex
+      - model_name: "vertex_ai/*"
+        litellm_params:
+          model: "vertex_ai/*"
+          vertex_project: "ai-agent-498007"
+          vertex_location: "global" # EU multi-region (+10% cost). Changed from "global" on 2026-12-08.
+
+      # GPT 6 Luna - Decision model
+      - model_name: "openai/gpt-6-luna"
+        litellm_params:
+          model: "openai/gpt-6-luna"
+          api_key: "os.environ/OPENAI_API_KEY"
+        model_info:
+          mode: "evaluation"
+
+      # OpenAI
+      - model_name: "openai/*"
+        litellm_params:
+          model: "openai/*"
+          api_key: "os.environ/OPENAI_API_KEY"
+
+      # Anthropic
+      - model_name: "anthropic/*"
+        litellm_params:
+          model: "anthropic/*"
+          api_key: "os.environ/ANTHROPIC_API_KEY"
+
+    litellm_settings:
+      # Drop unsupported parameters for specific providers (e.g., OpenAI params sent to Vertex)
+      drop_params: true
+      # Expose /metrics endpoint to fetch token usage, latency, and errors for Prometheus
+      callbacks:
+      - prometheus
+
+    router_settings:
+      # TTFT timeout. Aborts stalled streams before Cloudflare's 125s limit.
+      stream_timeout: 120
+      # Full response timeout
+      timeout: 600
+      # TimeoutError (408) retries are set to 0 in the UI to avoid retrying after 120s
+
+    general_settings:
+      store_model_in_db: true # Allow adding and editing models via UI
+      store_prompts_in_spend_logs: true # Stores prompt text in spend tracking logs
+      disable_env_credential_login: true # Disables UI admin login with master key / env credentials
