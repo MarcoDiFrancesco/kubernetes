@@ -5,6 +5,7 @@ Single-node K3s homelab cluster on Raspberry Pi 5 (`linux/arm64`), persistent NV
 ## Communication & Agent Rules
 
 - **ALWAYS ANSWER CONCISELY**: Give direct, succinct answers on both initial responses and all follow-ups. Avoid filler, fluff, and unnecessary explanations.
+- **KEEP CODE & CONFIG SIMPLE**: Prefer simple, direct solutions without hardcoded lists or complex workarounds (e.g., hardcoding subdomain regexes in every PromQL query instead of filtering at the source in Telegraf). If a solution looks overly complex or hard to debug, ask the user for confirmation first with a concrete example of the complexity.
 
 ## Architecture & Workload Conventions
 

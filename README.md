@@ -62,7 +62,7 @@ graph TD
     TRAEFIK_SVC -->|dashboard.marcodifrancesco.com| GRAF_SVC
     TRAEFIK_SVC -->|headlamp.marcodifrancesco.com| HEADLAMP_SVC
     TRAEFIK_SVC -->|streaming.marcodifrancesco.com| STREAMING_SVC
-    TRAEFIK_SVC -->|api.marcodifrancesco.com/api<br>finance.marcodifrancesco.com/api| API_SVC
+    TRAEFIK_SVC -->|api.marcodifrancesco.com/api| API_SVC
     TRAEFIK_SVC -->|litellm.marcodifrancesco.com| LLM_SVC
     TRAEFIK_SVC -->|photos.marcodifrancesco.com| PHOTO_SVC
     TRAEFIK_SVC -->|prowlarr.marcodifrancesco.com| TOR_PROW_SVC
@@ -250,7 +250,7 @@ graph TD
 | **`ai`** | `open-webui`<br>`searxng` | `ai.marcodifrancesco.com` |
 | **`dashboard`** | `grafana`<br>`prometheus`<br>`telegraf` | `dashboard.marcodifrancesco.com`<br>*(redirect: `grafana.`)* |
 | **`streaming`** | `jellyfin` | `streaming.marcodifrancesco.com`<br>*(redirect: `film.`, `jellyfin.`)* |
-| **`api`** | `api` | `api.marcodifrancesco.com/api`<br>`finance.marcodifrancesco.com/api` |
+| **`api`** | `api` | `api.marcodifrancesco.com/api`<br>*(backward compatibility: `finance.`)* |
 | **`litellm`** | `litellm`<br>`postgres` | `litellm.marcodifrancesco.com` |
 | **`photos`** | `immich-server`<br>`immich-machine-learning`<br>`postgres`<br>`redis` | `photos.marcodifrancesco.com`<br>*(redirect: `immich.`)* |
 | **`torrent`** | `prowlarr`<br>`flaresolverr`<br>`radarr`<br>`qbittorrent` | `prowlarr.marcodifrancesco.com`<br>`radarr.marcodifrancesco.com`<br>`qbittorrent.marcodifrancesco.com` |

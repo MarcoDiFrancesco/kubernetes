@@ -16,6 +16,26 @@ data:
   GF_LOG_LEVEL: "warn"
   GF_PLUGINS_PREINSTALL: "frser-sqlite-datasource"
 ---
+# DATASOURCE PROVISIONING
+# TO BE MOVED together with the other data sources
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-datasources
+  namespace: dashboard
+data:
+  accounting.yaml: |
+    apiVersion: 1
+    datasources:
+    - name: Accounting
+      uid: accounting-sqlite
+      type: frser-sqlite-datasource
+      access: proxy
+      isDefault: false
+      editable: true
+      jsonData:
+        path: /var/lib/accounting/cashew.db
+---
 # DEPLOYMENT
 apiVersion: apps/v1
 kind: Deployment
@@ -49,6 +69,10 @@ spec:
         - name: accounting # Cashew SQLite DB
           mountPath: /var/lib/accounting
           readOnly: true
+        - name: datasources # Provisioned datasources
+          mountPath: /etc/grafana/provisioning/datasources/accounting.yaml
+          subPath: accounting.yaml
+          readOnly: true
       volumes:
       - name: data
         hostPath:
@@ -58,6 +82,9 @@ spec:
         hostPath:
           path: /mnt/nvme/k8s/data/api/accounting
           type: Directory
+      - name: datasources
+        configMap:
+          name: grafana-datasources
 ---
 # SERVICE
 apiVersion: v1

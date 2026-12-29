@@ -93,6 +93,7 @@ spec:
             name: api
             port:
               name: http
+  # "finance" subdomain kept for backward compatibility
   - host: finance.marcodifrancesco.com
     http:
       paths:
