@@ -28,8 +28,17 @@ spec:
       labels:
         app: immich-machine-learning
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: pi5
+      # Prefer 'gray' otherwise fall back to 'pi5'
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - gray
       containers:
       - name: immich-machine-learning
         image: ghcr.io/immich-app/immich-machine-learning:release
@@ -44,9 +53,7 @@ spec:
           mountPath: /cache
       volumes:
       - name: model-cache
-        hostPath:
-          path: /mnt/nvme/k8s/data/photos/model-cache
-          type: DirectoryOrCreate
+        emptyDir: {}
 ---
 # SERVICE
 apiVersion: v1
